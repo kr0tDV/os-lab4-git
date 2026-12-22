@@ -1,2 +1,2 @@
 #!/bin/bash
-echo "Form: login and password"
+echo "OAuth/GitHub"
