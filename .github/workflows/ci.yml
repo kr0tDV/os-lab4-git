@@ -2,9 +2,9 @@ name: CI and Docker Build
 
 on:
   push:
-    branches: ["main"]
+    branches: [ "main" ]
   pull_request:
-    branches: ["main"]
+    branches: [ "main" ]
 
 jobs:
   lint-and-test:
@@ -45,6 +45,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Ansible Lint
-        uses: ansible/ansible-lint@main
+        uses: ansible/ansible-lint-action@v6
         with:
           path: "ansible_iac/setup_env.yml"
+
+  compose-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose file
+        run: |
+          cd monitoring
+          docker compose config
